@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>عرض البيانات</title>
+  <!-- ربط ملف CSS -->
+  <link rel="stylesheet" href="monitoring.css" />
+  <!-- SDKات Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+</head>
+<body>
+
+<header>
+  <h1>مراقبة بيئة البرّاد</h1>
+</header>
+
+<div class="cards">
+  <div class="card temperature">
+    <h2>درجة الحرارة</h2>
+    <div class="value" id="tempValue">--°C</div>
+  </div>
+  <div class="card humidity">
+    <h2>مستوى الرطوبة</h2>
+    <div class="value" id="humidityValue">--%</div>
+  </div>
+</div>
+
+<!-- زر إرسال أمر للأردوينو -->
+<div style="text-align: center; margin-top: 20px;">
+  <button id="arduinoButton" class="action-btn">إرسال أمر للأردوينو</button>
+</div>
+
+<!-- ملف جافاسكربت -->
+<script src="monitoring.js"></script>
+<script type="module" src="firbaseScript.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Patient Plus</title>
+    <!-- ربط ملف CSS -->
+    <link rel="stylesheet" href="log.css">
+    
+</head>
+<body>
+
+<!-- حاوية الواجهات -->
+<div class="background-image"></div>
+
+<div class="overlay">
+    <!-- نموذج تسجيل الدخول -->
+    <div class="container" id="loginContainer">
+        <h1>LOG IN </h1>
+        <input type="email" id="emailLogin" placeholder="ENTER YOUR EMAIL"/>
+        <input type="password" id="passLogIn" placeholder="ENTER YOUR PASSWORD"/>   
+        <button id="login">LOG IN </button>
+        <button id="resetLogin">إعادة تعيين</button>
+        <p style="text-align:center; font-weight: bold ; cursor:pointer; color:#0064c2;" onclick="showSignUp()">CREAT NEW ACCOUNT </p>
+    </div>
+
+    <!-- نموذج التسجيل -->
+    <div class="container" id="signupContainer" style="display:none;">
+        <h1>CREATE ACCOUNT</h1>
+        <input type="email" id="emailSignUp" placeholder="EMAIL"/>
+        <input type="password" id="passSignup" placeholder=" PASSWORD "/>
+        <input type="password" id="rePassword" placeholder="CONFIRM PASSWORD"/>
+        <button id="signup">SIGN UP</button>
+        <button id="resetSignup">إعادة تعيين</button>
+
+        <p style="text-align:center; cursor:pointer; color:#3f51b5;" onclick="showLogin()">DO YOU HAVE AN ACCOUNT ? </p>
+    </div>
+</div>
+<script src="log.js"></script>
+<script type="module" src="firbaseScript.js"></script>
+
+</body>
+</html>
