@@ -5,11 +5,10 @@
 لوحة تحكم ومراقبة تفاعلية (**RTL IoT Dashboard**) لبراد الدم الذكي، مصممة لمتابعة درجة الحرارة والرطوبة وحالة نظام التبريد لحظياً، مع دعم وضع المحاكاة المحلي وتصدير السجلات.
 
 ## 🌐 الرابط المباشر (Live Demo)
-بعد تفعيل **GitHub Pages**، ضعي رابطكِ هنا:
 
 <div dir="ltr" align="left">
 
-`https://USERNAME.github.io/BloodCoolerMonitoring/`
+`https://batoul-cyber-s.github.io/BloodCoolerMonitoring/`
 
 </div>
 
