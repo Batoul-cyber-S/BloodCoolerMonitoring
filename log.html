@@ -1,43 +1,82 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Patient Plus</title>
-    <!-- ربط ملف CSS -->
-    <link rel="stylesheet" href="log.css">
-    
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>تسجيل الدخول — براد الدم الذكي</title>
+  <link rel="stylesheet" href="log.css" />
 </head>
 <body>
 
-<!-- حاوية الواجهات -->
-<div class="background-image"></div>
+  <!-- Background image -->
+  <div class="background-image" aria-hidden="true"></div>
 
-<div class="overlay">
-    <!-- نموذج تسجيل الدخول -->
+  <div class="overlay">
+    <!-- Login form -->
     <div class="container" id="loginContainer">
-        <h1>LOG IN </h1>
-        <input type="email" id="emailLogin" placeholder="ENTER YOUR EMAIL"/>
-        <input type="password" id="passLogIn" placeholder="ENTER YOUR PASSWORD"/>   
-        <button id="login">LOG IN </button>
-        <button id="resetLogin">إعادة تعيين</button>
-        <p style="text-align:center; font-weight: bold ; cursor:pointer; color:#0064c2;" onclick="showSignUp()">CREAT NEW ACCOUNT </p>
+      <div class="auth-header">
+        <h1>تسجيل الدخول</h1>
+        <p class="auth-hint">أدخل بريدك الإلكتروني وكلمة المرور لدخول نظام المراقبة</p>
+      </div>
+
+      <input type="email" id="emailLogin" placeholder="البريد الإلكتروني" required />
+      <input type="password" id="passLogIn" placeholder="كلمة المرور" required />
+
+      <button id="login">تسجيل الدخول</button>
+      <button id="resetLogin">إعادة تعيين الحقول</button>
+
+      <p class="auth-switch" style="cursor:pointer;">
+        ليس لديك حساب؟ <span onclick="showSignUp()">إنشاء حساب جديد</span>
+      </p>
     </div>
 
-    <!-- نموذج التسجيل -->
+    <!-- Signup form -->
     <div class="container" id="signupContainer" style="display:none;">
-        <h1>CREATE ACCOUNT</h1>
-        <input type="email" id="emailSignUp" placeholder="EMAIL"/>
-        <input type="password" id="passSignup" placeholder=" PASSWORD "/>
-        <input type="password" id="rePassword" placeholder="CONFIRM PASSWORD"/>
-        <button id="signup">SIGN UP</button>
-        <button id="resetSignup">إعادة تعيين</button>
+      <div class="auth-header">
+        <h1>إنشاء حساب جديد</h1>
+        <p class="auth-hint">أنشئ حسابك لبدء مراقبة درجة حرارة البراد والرطوبة</p>
+      </div>
 
-        <p style="text-align:center; cursor:pointer; color:#3f51b5;" onclick="showLogin()">DO YOU HAVE AN ACCOUNT ? </p>
+      <input type="email" id="emailSignUp" placeholder="البريد الإلكتروني" required />
+      <input type="password" id="passSignup" placeholder="كلمة المرور" required />
+      <input type="password" id="rePassword" placeholder="تأكيد كلمة المرور" required />
+
+      <button id="signup">إنشاء الحساب</button>
+      <button id="resetSignup">إعادة تعيين الحقول</button>
+
+      <p class="auth-switch" style="cursor:pointer;">
+        لديك حساب بالفعل؟ <span onclick="showLogin()">تسجيل الدخول</span>
+      </p>
     </div>
-</div>
-<script src="log.js"></script>
-<script type="module" src="firbaseScript.js"></script>
+
+    <!-- Trust & reassurance indicators (auth-focused, no logs here) -->
+    <div class="trust-card">
+      <div class="trust-item">
+        <span class="trust-icon">🔒</span>
+        <div>
+          <strong>تسجيل دخول آمن عبر Firebase</strong>
+          <p>بيانات اعتمادك تُرسل عبر اتصال مشفر만이.</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">🌡️</span>
+        <div>
+          <strong>الحد الآمن المعتمد للدم: 2°C – 6°C</strong>
+          <p>تُنبهك النظام عند تجاوز هذه الحدود لحفظ جودة الدم.</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">💾</span>
+        <div>
+          <strong>حفظ تلقائي للسجل حتى 500 قراءة</strong>
+          <p>تُحفظ القراءات في متصفحك ويمكن تصديرها كملف CSV لاحقًا.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="log.js"></script>
+  <script type="module" src="firbaseScript.js"></script>
 
 </body>
 </html>

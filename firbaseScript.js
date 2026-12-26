@@ -1,76 +1,95 @@
-// Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-app.js";
-  import { getAuth, createUserWithEmailAndPassword , signInWithEmailAndPassword , onAuthStateChanged  , updateProfile} from "https://www.gstatic.com/firebasejs/11.8.1/firebase-auth.js";
-  
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
+/* ⚠️ SECURITY: The Firebase config below contains a hardcoded API key.
+   Rotate / restrict this key in the Firebase Console before pushing to GitHub. */
 
-  // Your web app's Firebase configuration
-  const firebaseConfig = {
-    apiKey: "AIzaSyA3llpW7Uj5DWBx-VFX2QJ3Hb__t1aOrMU",
-    authDomain: "loginformforproject.firebaseapp.com",
-    projectId: "loginformforproject",
-    storageBucket: "loginformforproject.firebasestorage.app",
-    messagingSenderId: "907484557949",
-    appId: "1:907484557949:web:d8f4f5476fde7b7033f714"
-  };
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.8.1/firebase-app.js";
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  updateProfile
+} from "https://www.gstatic.com/firebasejs/11.8.1/firebase-auth.js";
 
-  // Initialize Firebaseconst app = initializeApp(firebaseConfig);
-const app =  initializeApp(firebaseConfig);
-  const auth = getAuth(app);
+const firebaseConfig = {
+  apiKey: "AIzaSyA3llpW7Uj5DWBx-VFX2QJ3Hb__t1aOrMU",
+  authDomain: "loginformforproject.firebaseapp.com",
+  projectId: "loginformforproject",
+  storageBucket: "loginformforproject.firebasestorage.app",
+  messagingSenderId: "907484557949",
+  appId: "1:907484557949:web:d8f4f5476fde7b7033f714"
+};
 
-if(app){
-    console.log("Firebase Connecting Done");
-  }
-  else{
-        console.log("Firebase Connecting Error");
+let app;
+try {
+  app = initializeApp(firebaseConfig);
+  console.log("Firebase Connecting Done");
+} catch (e) {
+  console.warn("Firebase init skipped:", e.message);
+}
+const auth = app ? getAuth(app) : null;
 
-  }
-document.getElementById("signup").addEventListener('click', function() {
+/* ---------- shared localStorage log helpers (used by monitoring.js / log.js) ---------- */
+const LOG_KEY = 'bloodcooler_logs';
+window.getStoredLogs = function(){
+  try{ const raw = localStorage.getItem(LOG_KEY); return raw ? JSON.parse(raw) : []; }catch{ return []; }
+};
+window.appendStoredLog = function(entry){
+  try{
+    const logs = window.getStoredLogs();
+    logs.push(entry);
+    if (logs.length > 500) logs.splice(0, logs.length - 500);
+    localStorage.setItem(LOG_KEY, JSON.stringify(logs));
+  }catch{}
+};
+window.clearStoredLogs = function(){
+  try{ localStorage.removeItem(LOG_KEY); }catch{}
+};
+
+/* Firebase log read stub. Wire to Realtime DB/Firestore when a real backend exists.
+   It throws on purpose so callers fall back to localStorage and show no console
+   errors when Firebase is unreachable or not configured. */
+window.fetchLogsFromFirebase = async function(){
+  throw new Error('Firebase logs backend not wired');
+};
+
+/* ---------- Auth (only where the relevant form elements exist) ---------- */
+const signupEl = document.getElementById('signup');
+if (signupEl) {
+  signupEl.addEventListener('click', function(){
     const email = document.getElementById('emailSignUp').value;
     const password = document.getElementById('passSignup').value;
     const rePassword = document.getElementById('rePassword').value;
-    //const name = document.getElementById('name').value;
-    if (password !== rePassword) {
-        alert("كلمات المرور غير متطابقة");
-        return;
-    }
-    console.log(email,password);
-  createUserWithEmailAndPassword(auth, email, password)
-        .then((userCredential) => {
-            // تم إنشاء الحساب بنجاح
-            const user = userCredential.user;
-            updateProfile(user, { displayName: name}).then(() => {
-                alert('تم إنشاء الحساب بنجاح');
-            }).catch((error) => {
-                console.error("Error updating profile: ", error);
-            });
-        })
-        .catch((error) => {
-            const errorCode = error.code;
-            const errorMessage = error.message;
-            if (error.code === 'auth/email-already-in-use') {
-                alert("هذا الايميل موجود من قبل، اذهب إلى واجهة تسجيل الدخول واستخدم الـ ID الخاص بك للدخول إلى صفحة العمل.");
-            } else {
-                console.log(errorCode + ": " + errorMessage);
-            }
-        });
-});
+    if (password !== rePassword) { alert("كلمات المرور غير متطابقة"); return; }
+    if (!auth) { alert("Firebase غير متاح"); return; }
+    createUserWithEmailAndPassword(auth, email, password)
+      .then((userCredential) => {
+        const user = userCredential.user;
+        return updateProfile(user, { displayName: email }).then(() => user);
+      })
+      .then(() => { alert('تم إنشاء الحساب بنجاح'); })
+      .catch((error) => {
+        if (error.code === 'auth/email-already-in-use') {
+          alert("هذا الايميل موجود من قبل، اذهب إلى واجهة تسجيل الدخول واستخدم الـ ID الخاص بك للدخول إلى صفحة العمل.");
+        } else {
+          console.error(error.code + ": " + error.message);
+          alert("فشل إنشاء الحساب: " + error.message);
+        }
+      });
+  });
+}
 
-document.getElementById("login").addEventListener('click', function() {
+const loginEl = document.getElementById('login');
+if (loginEl) {
+  loginEl.addEventListener('click', function(){
     const email = document.getElementById('emailLogin').value;
     const password = document.getElementById('passLogIn').value;
-   
+    if (!auth) { alert("Firebase غير متاح"); return; }
     signInWithEmailAndPassword(auth, email, password)
-        .then((userCredential) => {
-            // تسجيل الدخول بنجاح
-            const user = userCredential.user;
-                window.location.href = 'monitoring.html';     
-   })
-});
-
-
-
-
-
-  
+      .then((userCredential) => {
+        window.location.href = 'monitoring.html';
+      })
+      .catch((error) => {
+        console.error(error.code + ": " + error.message);
+        alert("فشل تسجيل الدخول: " + error.message);
+      });
+  });
+}

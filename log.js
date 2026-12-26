@@ -1,62 +1,46 @@
-// متغير لتخزين بيانات المستخدم
+// ============================================================================
+// log.js — Login / Signup screen logic (Blood Cooler)
+// Auth button clicks (#login, #signup) are handled by firbaseScript.js.
+// This file handles form toggling, field resets, and logout only.
+// No logs panel here — it moved to monitoring.html.
+// ============================================================================
+
 let userData = {};
 
-function showSignUp() {
-    document.getElementById('loginContainer').style.display = 'none';
-    document.getElementById('signupContainer').style.display = 'block';
+function showSignUp(){
+  const loginContainer = document.getElementById('loginContainer');
+  const signupContainer = document.getElementById('signupContainer');
+  if (loginContainer) loginContainer.style.display = 'none';
+  if (signupContainer) signupContainer.style.display = 'block';
 }
 
-function showLogin() {
-    document.getElementById('loginContainer').style.display = 'block';
-    document.getElementById('signupContainer').style.display = 'none';
+function showLogin(){
+  const loginContainer = document.getElementById('loginContainer');
+  const signupContainer = document.getElementById('signupContainer');
+  if (loginContainer) loginContainer.style.display = 'block';
+  if (signupContainer) signupContainer.style.display = 'none';
 }
-document.getElementById('resetLogin').addEventListener('click', () => {
-    document.getElementById('emailLogin').value = '';
-    document.getElementById('passLogIn').value = '';
-  });
-   document.getElementById('resetSignup').addEventListener('click', () => {
-    document.getElementById('emailSignUp').value = '';
-    document.getElementById('passSignup').value = '';
-    document.getElementById('rePassword').value = '';
-  });
 
-/*function login() {
-    const email = document.getElementById('email').value;
-    const password = document.getElementById('password').value;
+document.getElementById('resetLogin').addEventListener('click', function(){
+  const emailLogin = document.getElementById('emailLogin');
+  const passLogIn = document.getElementById('passLogIn');
+  if (emailLogin) emailLogin.value = '';
+  if (passLogIn) passLogIn.value = '';
+});
 
-    if (email && password) {
-        // هنا يمكنك التحقق من البيانات مع قاعدة بيانات
-        userData = { name: 'مستخدم', email: email };
-        document.getElementById('userName').innerText = userData.name;
-        document.getElementById('loginContainer').style.display = 'none';
-        document.getElementById('profileContainer').style.display = 'block';
-    } else {
-        alert('يرجى ملء جميع الحقول');
-    }
-}*/
+document.getElementById('resetSignup').addEventListener('click', function(){
+  const emailSignUp = document.getElementById('emailSignUp');
+  const passSignup = document.getElementById('passSignup');
+  const rePassword = document.getElementById('rePassword');
+  if (emailSignUp) emailSignUp.value = '';
+  if (passSignup) passSignup.value = '';
+  if (rePassword) rePassword.value = '';
+});
 
-/*function signUp() {
-    const name = document.getElementById('name').value;
-    const email = document.getElementById('email').value;
-    const password = document.getElementById('pass').value;
-    const rePassword = document.getElementById('rePassword').value;
-
-    if (name && email && password && rePassword) {
-        if (password === rePassword) {
-            userData = { name: name, email: email };
-            document.getElementById('userName').innerText = userData.name;
-            alert('تم التسجيل بنجاح');
-            showLogin();
-        } else {
-            alert('كلمات المرور غير متطابقة');
-        }
-    } else {
-        alert('يرجى ملء جميع الحقول');
-    }
-}*/
-
-function logout() {
-    userData = {};
-    document.getElementById('profileContainer').style.display = 'none';
-    document.getElementById('loginContainer').style.display = 'block';
+function logout(){
+  userData = {};
+  const profileContainer = document.getElementById('profileContainer');
+  const loginContainer = document.getElementById('loginContainer');
+  if (profileContainer) profileContainer.style.display = 'none';
+  if (loginContainer) loginContainer.style.display = 'block';
 }

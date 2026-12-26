@@ -1,40 +1,143 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>عرض البيانات</title>
-  <!-- ربط ملف CSS -->
+  <title>لوحة مراقبة براد الدم الذكي</title>
   <link rel="stylesheet" href="monitoring.css" />
-  <!-- SDKات Firebase -->
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 </head>
 <body>
 
-<header>
-  <h1>مراقبة بيئة البرّاد</h1>
-</header>
+  <!-- Top Header Bar -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <a href="index.html" class="topbar-brand" aria-label="الذهاب إلى الصفحة الرئيسية">لوحة مراقبة براد الدم الذكي</a>
+      <nav class="topbar-nav" aria-label="التنقل الرئيسي">
+        <a href="index.html" class="topbar-link">الرئيسية</a>
+        <a href="log.html" class="topbar-link">تسجيل الدخول</a>
+      </nav>
+      <div class="topbar-status" id="dataSourceBadge" role="status" aria-live="polite">الوضع: محاكاة محلية</div>
+    </div>
+  </header>
 
-<div class="cards">
-  <div class="card temperature">
-    <h2>درجة الحرارة</h2>
-    <div class="value" id="tempValue">--°C</div>
-  </div>
-  <div class="card humidity">
-    <h2>مستوى الرطوبة</h2>
-    <div class="value" id="humidityValue">--%</div>
-  </div>
-</div>
+  <main class="dashboard" id="dashboard">
 
-<!-- زر إرسال أمر للأردوينو -->
-<div style="text-align: center; margin-top: 20px;">
-  <button id="arduinoButton" class="action-btn">إرسال أمر للأردوينو</button>
-</div>
+    <!-- Section 1: Current Status (critical info first) -->
+    <section class="status-section" aria-label="الحالة الحالية">
+      <div class="section-header">
+        <h2 class="section-title">الحالة الحالية</h2>
+        <p class="section-subtitle">تُحدّث القيم تلقائيًا عند كل قراءة جديدة</p>
+      </div>
 
-<!-- ملف جافاسكربت -->
-<script src="monitoring.js"></script>
-<script type="module" src="firbaseScript.js"></script>
+      <div class="kpi-grid">
+        <article class="kpi-card temp-card" id="tempCard" aria-live="polite">
+          <div class="kpi-label">درجة الحرارة الحالية</div>
+          <div class="kpi-value" id="tempValue" aria-label="درجة الحرارة -- درجة مئوية">--°C</div>
+          <div class="kpi-meta">
+            <span class="kpi-threshold">الحد الآمن المعتمد للدم: 2°C – 6°C</span>
+          </div>
+        </article>
+
+        <article class="kpi-card status-card" id="statusCard" aria-live="polite">
+          <div class="kpi-label">حالة نظام التبريد</div>
+          <div class="kpi-badge off" id="relayBadge" role="status" aria-live="polite">متوقف — الحرارة ضمن الحدود الآمنة</div>
+          <div class="kpi-meta" id="relayHint">لا حاجة للتبريد في الوقت الحالي</div>
+        </article>
+      </div>
+
+      <div class="last-updated" id="lastUpdated" role="status" aria-live="polite">آخر تحديث: لم تُسجل أي قراءة بعد</div>
+    </section>
+
+    <!-- Section 2: Quick Action / Simulation Controls -->
+    <section class="controls-section" aria-label="التحكم السريع والمحاكاة">
+      <div class="section-header">
+        <h2 class="section-title">التحكم السريع</h2>
+        <p class="section-subtitle">اختر قراءة لتخزينها في السجل وللمراقبة اللحظية</p>
+      </div>
+
+      <div class="controls-row">
+        <button onclick="normalReading()" class="btn btn-success" id="btnNormal" aria-label="تسجيل قراءة درجة حرارة طبيعية بين 2 و 6 درجات">
+          قراءة طبيعية
+        </button>
+        <button onclick="heatSpike()" class="btn btn-danger" id="btnHeat" aria-label="تسجيل قراءة حرارة مرتفعة أعلى من 6 درجات لتنبيه نظام التبريد">
+          ارتفاع حرارة (&gt;6°C)
+        </button>
+        <button onclick="resetReadings()" class="btn btn-neutral" id="btnReset" aria-label="إعادة ضبط النظام إلى الحالة الأولية">
+          إعادة ضبط
+        </button>
+      </div>
+
+      <div class="controls-row2">
+        <button id="arduinoButton" class="btn btn-arduino" aria-label="إرسال أمر تشغيل أو إيقاف لنظام التبريد عبر الأردوينو">
+          إرسال أمر للأردوينو
+        </button>
+        <button onclick="fetchThingSpeak()" class="btn btn-outline" id="btnThingSpeak" aria-label="جلب قراءة خارجية من قناة ThingSpeak إن كانت متاحة للعامة">
+          جلب قراءة من ThingSpeak
+        </button>
+        <span id="thingSpeakStatus" class="fetch-status" role="status" aria-live="polite"></span>
+      </div>
+
+      <div class="trust-badges">
+        <span class="badge badge-info" title="يتم حفظ كل قراءة تلقائيًا في متصفحك">حفظ تلقائي للسجل حتى 500 قراءة</span>
+        <span class="badge badge-info" title="يمكن تصدير السجل كملف CSV في أي وقت">جاهز للتصدير CSV</span>
+        <span class="badge badge-info" title="البيانات تُخزّن محليًا فقط ولا تُرسل إلى أي خادم إلا بطلب منك">بيانات محلية فقط</span>
+      </div>
+    </section>
+
+    <!-- Section 3: Recent Logs / History -->
+    <section class="logs-section" aria-label="سجل القراءات">
+      <div class="section-header">
+        <h2 class="section-title">سجل القراءات</h2>
+        <p class="section-subtitle">آخر القراءات المسجلة محليًا في متصفحك</p>
+      </div>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+      <div id="errorBanner" class="error-banner hidden" role="alert" aria-live="assertive">
+        <span class="error-icon">⚠</span>
+        <span id="errorMessage"></span>
+      </div>
+
+      <div class="logs-controls">
+        <button id="viewLogsBtn" class="btn btn-primary" aria-label="عرض جدول السجلات الكاملة والتحكم في الإخفاء والتصدير">
+          عرض سجلات البراد
+        </button>
+      </div>
+
+      <div id="logsPanel" class="logs-panel hidden">
+        <div class="logs-toolbar">
+          <button id="hideLogsBtn" class="btn-text" aria-label="إخفاء جدول السجلات">إخفاء</button>
+          <button onclick="exportCSV()" class="btn btn-outline" id="csvExportBtn" aria-label="تصدير السجل كملف CSV">تصدير CSV</button>
+        </div>
+        <div class="logs-table-wrap">
+          <table id="logsTable" aria-label="جدول سجلات القراءات">
+            <thead>
+              <tr>
+                <th scope="col">الوقت</th>
+                <th scope="col">درجة الحرارة</th>
+                <th scope="col">الرطوبة</th>
+                <th scope="col">الحالة</th>
+              </tr>
+            </thead>
+            <tbody id="logsBody"></tbody>
+          </table>
+        </div>
+        <div id="logsEmpty" class="empty-state hidden">
+          <div class="spinner" role="status" aria-label="فارغ" style="border-top-color: transparent;"></div>
+          <p>لا توجد سجلات بعد. جرّب "قراءة طبيعية" لتسجيل أول قراءة.</p>
+          <button onclick="normalReading()" class="btn btn-success" style="margin-top: var(--space-3);">تسجيل قراءة تجريبية</button>
+        </div>
+        <div id="logsLoading" class="loading-state hidden">
+          <div class="spinner" role="status" aria-label="جاري التحميل"></div>
+          <p>جاري تحميل السجلات...</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="monitoring.js"></script>
+  <script type="module" src="firbaseScript.js"></script>
 
 </body>
 </html>

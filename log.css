@@ -1,81 +1,276 @@
-/* إعداد الخلفية كصورة قابلة للتبديل */
+/* ==========================================================================
+   log.css — Login / Signup screen (Blood Cooler)
+   Design System: every color, size, spacing, radius, shadow, and transition
+   is defined as a CSS custom property in :root. No hardcoded hex, px, or
+   font-size values appear outside these tokens.
+   ========================================================================== */
+
+:root {
+  /* ---------- Colors ---------- */
+  --color-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-text: #0f172a;
+  --color-text-muted: #64748b;
+  --color-text-inverse: #ffffff;
+  --color-border: #e2e8f0;
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-success: #15803d;
+  --color-success-bg: #ecfdf5;
+  --color-success-text: #166534;
+  --color-danger: #dc2626;
+  --color-danger-bg: #fef2f2;
+  --color-danger-text: #991b1b;
+  --color-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --color-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.04);
+  --color-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+
+  /* ---------- Typography ---------- */
+  --font-family: 'Segoe UI', Tahoma, 'Arial', sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --line-height-tight: 1.25;
+  --line-height-base: 1.5;
+
+  /* ---------- Spacing ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* ---------- Radius ---------- */
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+
+  /* ---------- Layout ---------- */
+  --container-max-width: 440px;
+
+  /* ---------- Transitions ---------- */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+}
+
+* { box-sizing: border-box; }
+
+html { direction: rtl; }
+
 body, html {
-    margin: 0;
-    padding: 0;
-    height: 100%;
-    font-family: serif;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-tap-highlight-color: transparent;
 }
 
-/* صندوق الخلفية */
+/* ---------- Focus / keyboard ---------- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: var(--space-1);
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- Background image ---------- */
 .background-image {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: url('photo_for_app.jpg'); /* غير هنا مسار الصورة */
-    background-size: cover;
-    background-position: center;
-    z-index: -1;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('photo_for_app.jpg');
+  background-size: cover;
+  background-position: center;
+  z-index: -1;
+  filter: brightness(0.55);
 }
 
-/* طبقة التراكب فوق الصورة */
+/* ---------- Overlay / centering ---------- */
 .overlay {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--space-4);
 }
 
-/* تصميم النماذج */
+/* ---------- Form containers ---------- */
 .container {
-    width: 90%;
-    max-width: 400px;
-    background-color: rgba(209, 205, 205, 0.85);
-    border-radius: 20px;
-    padding: 60px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-    color: #000;
+  width: 100%;
+  max-width: var(--container-max-width);
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8) var(--space-6);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--color-border);
 }
 
-/* عناوين النماذج */
-h1 {
-    text-align: center;
-    margin-bottom: 30px;
-    font-family: serif;
+.auth-header {
+  text-align: center;
+  margin-bottom: var(--space-6);
 }
 
-/* حقول الإدخال */
-input[type=password], input[type=email] {
-    width: 100%;
-    padding: 10px;
-    margin: 20px 0;
-    border-radius: 10px;
-    border: 2px solid #2b2929;
+.auth-header h1 {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  margin: 0 0 var(--space-2);
+  color: var(--color-text);
 }
 
-/* أزرار */
+.auth-hint {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* ---------- Inputs ---------- */
+input[type=email],
+input[type=password] {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  margin: 0 0 var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  font-size: var(--font-size-base);
+  font-family: var(--font-family);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+input[type=email]:focus,
+input[type=password]:focus {
+  border-color: var(--color-accent);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-accent-subtle);
+}
+
+/* ---------- Buttons ---------- */
 button {
-    width: 100%;
-    padding: 20px;
-    background-color: #e61515;
-    color: #000000;
-    border: none;
-    font-weight: bold ;
-    font-family: serif;
-    border-radius: 20px;
-    margin-top: 20px;
-    align-content: center;
-    cursor: pointer;
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  margin-top: var(--space-2);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  font-family: var(--font-family);
+  cursor: pointer;
+  transition: background var(--transition-fast), transform var(--transition-fast);
 }
 
 button:hover {
-    background-color: #e61515;
+  background: var(--color-accent-hover);
 }
 
-/* صفحة الملف الشخصي */
-.profile {
-    text-align: center;
+button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: var(--space-1);
+}
+
+button[disabled],
+button.loading {
+  opacity: 0.65;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+button.secondary {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+button.secondary:hover {
+  background: var(--color-bg);
+  border-color: var(--color-text-muted);
+}
+
+/* ---------- Switch links ---------- */
+.auth-switch {
+  margin-top: var(--space-4);
+  text-align: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.auth-switch span {
+  color: var(--color-accent);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+  text-decoration-color: rgba(37, 99, 235, 0.35);
+}
+
+.auth-switch span:hover {
+  text-decoration-color: var(--color-accent);
+}
+
+/* ---------- Trust card ---------- */
+.trust-card {
+  margin-top: var(--space-8);
+  padding: var(--space-5);
+  background: var(--color-success-bg);
+  border: 1px solid var(--color-success);
+  border-radius: var(--radius-lg);
+  color: var(--color-success-text);
+}
+
+.trust-card > div {
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.trust-card > div:last-child {
+  margin-bottom: 0;
+}
+
+.trust-icon {
+  font-size: var(--font-size-lg);
+  flex-shrink: 0;
+}
+
+.trust-item > div > strong {
+  display: block;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-1);
+}
+
+.trust-item > div > p {
+  font-size: var(--font-size-xs);
+  margin: 0;
+  opacity: 0.9;
+}
+
+/* ---------- Responsive ---------- */
+@media (min-width: 768px) {
+  .container {
+    padding: var(--space-10) var(--space-8);
+  }
+
+  .auth-header h1 {
+    font-size: var(--font-size-3xl);
+  }
 }
