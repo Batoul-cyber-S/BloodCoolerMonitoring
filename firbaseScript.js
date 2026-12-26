@@ -55,7 +55,7 @@ window.fetchLogsFromFirebase = async function(){
 const signupEl = document.getElementById('signup');
 if (signupEl) {
   signupEl.addEventListener('click', function(){
-    const email = document.getElementById('emailSignUp').value;
+    const email = document.getElementById('emailSignUp').value.trim().toLowerCase();
     const password = document.getElementById('passSignup').value;
     const rePassword = document.getElementById('rePassword').value;
     if (password !== rePassword) { alert("كلمات المرور غير متطابقة"); return; }
@@ -68,10 +68,14 @@ if (signupEl) {
       .then(() => { alert('تم إنشاء الحساب بنجاح'); })
       .catch((error) => {
         if (error.code === 'auth/email-already-in-use') {
-          alert("هذا الايميل موجود من قبل، اذهب إلى واجهة تسجيل الدخول واستخدم الـ ID الخاص بك للدخول إلى صفحة العمل.");
+          alert("هذا البريد الإلكتروني مسجل مسبقًا. يرجى تسجيل الدخول بدلاً من ذلك.");
+        } else if (error.code === 'auth/invalid-email') {
+          alert("صيغة البريد الإلكتروني غير صحيحة. يرجى إدخال بريد إلكتروني صحيح.");
+        } else if (error.code === 'auth/unauthorized-domain') {
+          alert("نطاق البريد الإلكتروني غير مصرح به. يرجى استخدام نطاق بريد إلكتروني صالح.");
         } else {
           console.error(error.code + ": " + error.message);
-          alert("فشل إنشاء الحساب: " + error.message);
+          alert("فشل إنشاء الحساب. يرجى المحاولة مرة أخرى.");
         }
       });
   });
@@ -80,7 +84,7 @@ if (signupEl) {
 const loginEl = document.getElementById('login');
 if (loginEl) {
   loginEl.addEventListener('click', function(){
-    const email = document.getElementById('emailLogin').value;
+    const email = document.getElementById('emailLogin').value.trim().toLowerCase();
     const password = document.getElementById('passLogIn').value;
     if (!auth) { alert("Firebase غير متاح"); return; }
     signInWithEmailAndPassword(auth, email, password)
@@ -88,8 +92,16 @@ if (loginEl) {
         window.location.href = 'monitoring.html';
       })
       .catch((error) => {
-        console.error(error.code + ": " + error.message);
-        alert("فشل تسجيل الدخول: " + error.message);
+        if (error.code === 'auth/invalid-email') {
+          alert("صيغة البريد الإلكتروني غير صحيحة. يرجى إدخال بريد إلكتروني صحيح.");
+        } else if (error.code === 'auth/invalid-credential' || error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password') {
+          alert("البريد الإلكتروني أو كلمة المرور غير صحيحة. يرجى التحقق والمحاولة مرة أخرى.");
+        } else if (error.code === 'auth/unauthorized-domain') {
+          alert("نطاق البريد الإلكتروني غير مصرح به. يرجى استخدام نطاق بريد إلكتروني صالح.");
+        } else {
+          console.error(error.code + ": " + error.message);
+          alert("فشل تسجيل الدخول. يرجى المحاولة مرة أخرى.");
+        }
       });
   });
 }
